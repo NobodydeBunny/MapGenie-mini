@@ -18,8 +18,8 @@ def main():
         QMessageBox.critical(None, "MapGenie Mini", "".join(traceback.format_exception(kind, value, tb)))
     sys.excepthook = on_error
 
-    profile = make_profile(app)
-    window = Viewer(profile)
+    profile, blocker = make_profile(app)
+    window = Viewer(profile, blocker)
     window.show()
     code = app.exec()
     del window  # pages must be destroyed before their profile

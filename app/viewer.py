@@ -5,7 +5,6 @@ from PySide6.QtWebEngineCore import QWebEnginePage
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton,
                                QSizeGrip, QVBoxLayout, QWidget)
-from .adblock import AdBlocker
 from .browser import Page
 from .logic import DEFAULT_URL, clamp, clean_url, resource_path
 
@@ -24,7 +23,7 @@ class Bar(QWidget):
             self.window().windowHandle().startSystemMove()
 
 class Viewer(QWidget):
-    def __init__(self, profile):
+    def __init__(self, profile, blocker):
         super().__init__()
         self.profile = profile
         self.cfg = QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
@@ -80,7 +79,7 @@ class Viewer(QWidget):
         button("Clear cache", "Keeps cookies and saved storage", profile.clearHttpCache)
         button("✕", "Close", self.close)
 
-        self.blocker = profile.findChild(AdBlocker)
+        self.blocker = blocker
         on = self.cfg.value("adblock", True, bool)
         self.blocker.enabled = on
         self.ads_btn.setChecked(on)

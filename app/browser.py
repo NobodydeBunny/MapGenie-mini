@@ -8,8 +8,9 @@ def make_profile(parent):
     p.setHttpCacheType(QWebEngineProfile.HttpCacheType.DiskHttpCache)
     p.setHttpCacheMaximumSize(512 * 1024 * 1024)
     p.setPersistentCookiesPolicy(QWebEngineProfile.PersistentCookiesPolicy.ForcePersistentCookies)
-    p.setUrlRequestInterceptor(AdBlocker(p))
-    return p
+    blocker = AdBlocker(p)
+    p.setUrlRequestInterceptor(blocker)
+    return p, blocker
 
 class Page(QWebEnginePage):
     """Opens popups (e.g. social login) in a temporary window sharing the profile."""
